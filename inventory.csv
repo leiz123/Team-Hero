@@ -1,0 +1,11 @@
+item_id,item_name,category,quantity,weight,value
+I001,Rice (3 kg),Food,8,3.0,165
+I002,Canned Sardines,Food,20,0.6,60
+I003,Instant Noodles,Food,25,0.4,54
+I004,Bottled Water (4 L),Water,12,4.0,80
+I005,Hygiene Kit,Hygiene,10,1.0,150
+I006,Medicine Kit,Medicine,5,0.5,200
+I007,Blanket,Shelter,8,1.5,250
+I008,Coffee and Sugar,Food,15,0.3,45
+I009,Bath Soap Pack,Hygiene,15,0.25,35
+I010,Sleeping Mat,Shelter,6,1.2,180
