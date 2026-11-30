@@ -1,3 +1,4 @@
+
 def inventory_menu():
     while True:
         print("=========== INVENTORY ===========")
@@ -14,7 +15,8 @@ def inventory_menu():
             # 1. Load data/inventory.csv
             # 2. Print the inventory data in a readable format
             # 3. Return to the inventory menu
-            print("view inventory")
+            import load_inventory
+            load_inventory.load_inventory()
         elif choice == 2:
             # Pseudocode for adding an item
             # 1. Prompt user for item details (name, weight, quantity, etc.)

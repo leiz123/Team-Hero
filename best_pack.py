@@ -34,14 +34,17 @@ def knapsack(n,limit):
 
 knapsack(n,limit)
 total_weight=sum(float(row[4]) for row in pack)
-total_value=sum(float(row[5]) for row in pack)
+total_value=f"P {sum(float(row[5]) for row in pack)}"
 
 #This part prints output
-print("\t\t\tBEST PACK")
-print("----------------------------------------------------")
+print(f"{'BEST PACK':^52}")
+print("-" * 52)
 
-for i in range (0,len(pack)):
-    print(pack[i][1],"\t\t", float(pack[i][4]),"kg", "\tP",float(pack[i][5]))
+for i in range(0, len(pack)):
+    name = pack[i][1]
+    weight = float(pack[i][4])
+    value = f"P {float(pack[i][5]):.2f}"
+    print(f"{name:<22} {weight:>8.2f} kg   {value:>10}")
 
-print("----------------------------------------------------")
-print("TOTAL","\t\t\t",total_weight, "kg \tP", total_value)
+print("-" * 52)
+print(f"{'TOTAL':<22} {total_weight:>8.2f} kg   {total_value:>10}")

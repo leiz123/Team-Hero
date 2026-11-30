@@ -1,8 +1,8 @@
 import settings
-import inventory
-import household_registry
-import priority_ranking
-import best_pack
+
+#import household_registry
+
+
 import release_packs
 import reports
 
@@ -29,7 +29,7 @@ print("==============================================================")
 # Print "Loaded {} households from data/households.csv"
 
 while True:
-    print("=========== MAIN MENU ===========")
+    print("\n=========== MAIN MENU ===========")
     print("[1] Inventory (view/add/update/remove)")
     print("[2] Household registry")
     print("[3] Priority ranking")
@@ -43,21 +43,18 @@ while True:
     if choice == 1:
         # Pass data from inventory.csv to inventory.inventory_menu()
         # inventory.inventory_menu(inventory)
-        inventory.inventory_menu() # placeholder for now
+        import inventory
+        inventory.inventory_menu()
     elif choice == 2:
         # Pass data from households.csv to household_registry.display_household_registry()
         # household_registry.display_household_registry(households)
         print("run household_registry.py")
     elif choice == 3:
-        # Pass data from households.csv to priority_ranking.get_priority_ranking()
-        # priority_ranking.get_priority_ranking(households)
-        with open("priority_ranking.py") as f:
-                    exec(f.read())
+        import priority_ranking
+
     elif choice == 4:
-        # Pass data from inventory.csv to best_pack.build_best_pack()
-        # best_pack.build_best_pack(inventory)
-        with open("best_pack.py") as f:
-            exec(f.read())
+        import best_pack
+        
     elif choice == 5:
         # Pass data from inventory.csv and households.csv to release_packs.release_packs()
         # release_packs.release_packs(inventory, households)
@@ -67,7 +64,7 @@ while True:
         # reports.generate_reports(inventory, households)
         print("run reports.py")
     elif choice == 7:
-        print("Exit ")
+        break
     else:
         print("Invalid choice. Please enter a number between 1 and 7.")
     
