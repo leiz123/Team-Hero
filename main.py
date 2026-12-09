@@ -42,8 +42,8 @@ def print_household_count():
 
 def main():
     print_project_details()
-    print_inventory_count()
-    print_household_count()
+    #print_inventory_count()
+    #print_household_count()
 
     while True:
         print("=========== MAIN MENU ===========")

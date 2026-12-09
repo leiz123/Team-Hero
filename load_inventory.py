@@ -32,7 +32,7 @@ def load_inventory():
                     print("Input quantity inventory on row number", inventoryreader.line_num,".") 
                 
                 print(f"{item['name']:^20} | {item['category']:^15} | {item['quantity']:^8} | {item['weight']:^8} | {item['value']:^10} |")      
-
+    return inventory
 #    if inventoryreader.fieldnames is None:
 #        print("Inventory file is empty. Please input")
 #        return(inventory)`

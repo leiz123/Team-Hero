@@ -23,12 +23,11 @@ def inventory_menu():
             # 2. Append the new item to data/inventory.csv
             # 3. Print a confirmation message
             # 4. Return to the inventory menu
-
             # edge cases:
             # - missing item detail (missing name, weight, quantity, etc)
             # - incorrect input type (for example, weight = 123CAT456DOG - how can we prevent this input?)
             # - negative number input for weight, quantity, value
-            print("add item")
+            import add_inventory
         elif choice == 3:
             # Pseudocode for updating an item
             # 1. Prompt user for the item to update (item name)
@@ -36,22 +35,20 @@ def inventory_menu():
             # 3. Update the item in data/inventory.csv
             # 4. Print a confirmation message
             # 5. Return to the inventory menu
-
             # edge cases:
             # - missing item detail (missing name, weight, quantity, etc)
             # - incorrect input type (for example, weight = 123CAT456DOG - how can we prevent this input?)
             # - negative number input for weight, quantity, value
-            print("update item")
+            import edit_inventory
         elif choice == 4:
             # Pseudocode for removing an item
             # 1. Prompt user for the item to remove (ask for item name? if yes, what if there are multiple items with same item name?)
             # 2. Remove the item from data/inventory.csv
             # 3. Print a confirmation message
             # 4. Return to the inventory menu
-
             # edge cases:
             # - attempt to remove non-existing item
-            print("remove item")
+            import remove_inventory
         elif choice == 5:
             print("Exit ")
             break

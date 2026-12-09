@@ -6,7 +6,7 @@ with open("inventory.csv", mode="r", newline="", encoding="utf-8") as file:
 
 header = rows[0]
 data_rows = rows[1:]
-sorted_column = sorted(data_rows, key=lambda row: float(row[5]))
+sorted_column = sorted(data_rows, key=lambda row: float(row[4]))
 rows = [header] + sorted_column
 
 
@@ -16,7 +16,7 @@ limit=5 #calculate formula from seed
 
 def knapsack(n,limit):
     weight = float(rows[n][4])
-    qty = int(rows[n][3])
+    qty = float(rows[n][3])
 
     if n==1 or limit==0:
         return pack
