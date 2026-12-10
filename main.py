@@ -1,8 +1,7 @@
 import settings
 import inventory
-import household_registry
-
-
+#import household_registry
+import best_pack
 import release_packs
 import reports
 
@@ -59,19 +58,19 @@ def main():
             
         if choice == "1":
             inventory.inventory_menu()
-        elif choice == "2":
-            household_registry.load_households()
+        #elif choice == "2":
+            #household_registry.load_households()
         elif choice == "3":
             import priority_ranking
             priority_ranking.print_ranking()
         elif choice == "4":
             # Pass data from inventory.csv to best_pack.build_best_pack()
             # best_pack.build_best_pack(inventory)
-            import best_pack
+            best_pack.print_best_pack()
         elif choice == "5":
             # Pass data from inventory.csv and households.csv to release_packs.release_packs()
             # release_packs.release_packs(inventory, households)
-            print("run release_packs.py")
+            release_packs.release_packs()
         elif choice == "6":
             # Pass data from inventory.csv and households.csv to reports.generate_reports()
             # reports.generate_reports(inventory, households)

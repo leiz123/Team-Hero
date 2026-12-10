@@ -94,5 +94,4 @@ def print_ranking():
                         
                     if len(house) == 0:
                         print("No records found.") 
-                    
                     print(f"{house['Rank']:^8} | {house['Household ID']:^15} | {house['Family Head']:^25} | {house['Purok']:^10} | {house['Members']:^8} | {house['Priority Score']:^15} |")
