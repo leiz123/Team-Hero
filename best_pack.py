@@ -15,8 +15,8 @@ n= sum(1 for row in rows)-1
 limit=5 #calculate formula from seed
 
 def knapsack(n,limit):
-    weight = float(rows[n][4])
-    qty = float(rows[n][3])
+    weight = float(rows[n][3])
+    qty = float(rows[n][2])
 
     if n==1 or limit==0:
         return pack
@@ -33,8 +33,8 @@ def knapsack(n,limit):
 
 
 knapsack(n,limit)
-total_weight=sum(float(row[4]) for row in pack)
-total_value=f"P {sum(float(row[5]) for row in pack)}"
+total_weight=sum(float(row[3]) for row in pack)
+total_value=f"P {sum(float(row[4]) for row in pack)}"
 
 #This part prints output
 print(f"{'BEST PACK':^52}")
@@ -42,8 +42,8 @@ print("-" * 52)
 
 for i in range(0, len(pack)):
     name = pack[i][1]
-    weight = float(pack[i][4])
-    value = f"P {float(pack[i][5]):.2f}"
+    weight = float(pack[i][3])
+    value = f"P {float(pack[i][4]):.2f}"
     print(f"{name:<22} {weight:>8.2f} kg   {value:>10}")
 
 print("-" * 52)

@@ -63,7 +63,7 @@ def main():
             household_registry.load_households()
         elif choice == "3":
             import priority_ranking
-            priority_ranking.print_priority_ranking()
+            priority_ranking.print_ranking()
         elif choice == "4":
             # Pass data from inventory.csv to best_pack.build_best_pack()
             # best_pack.build_best_pack(inventory)

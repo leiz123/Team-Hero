@@ -23,6 +23,7 @@ def load_households():
             row["pwds"] = int(row["pwds"])
             row["damaged"] = row["damaged"].strip().upper() == "TRUE"
             households.append(row)
+
     return households
 
 # Helper function for the sorted built-in function
@@ -74,3 +75,24 @@ filename = save_rankings(ranked)
 
 # This must print if a csv file has been succesfully created.
 print("Ranking saved to", filename)
+
+def print_ranking():
+    with open("ranked_households.csv", "r", newline="") as file:
+            reader = csv.DictReader(file)
+    
+            print(f"{'Rank':^8} | {'Household ID':^15} | {'Family Head':^25} | {'Purok':^10} | {'Members':^8} | {'Priority Score':^15} |")
+    
+            for row in reader:
+                    house = {
+                        "Rank": row["Rank"],
+                        "Household ID": row["Household ID"],
+                        "Family Head": (row["Family Head"]),
+                        "Purok": (row["Purok"]),
+                        "Members": (row["Members"]),
+                        "Priority Score": (row["Priority Score"])
+                    }
+                        
+                    if len(house) == 0:
+                        print("No records found.") 
+                    
+                    print(f"{house['Rank']:^8} | {house['Household ID']:^15} | {house['Family Head']:^25} | {house['Purok']:^10} | {house['Members']:^8} | {house['Priority Score']:^15} |")
