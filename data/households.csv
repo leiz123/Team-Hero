@@ -1,0 +1,16 @@
+household_id,family_head,purok,members,seniors,infants,pwds,damaged
+H-001,Juan Dela Cruz,Purok 1,6,1,1,0,TRUE
+H-002,Maria Santos,Purok 1,3,0,0,0,FALSE
+H-003,Pedro Reyes,Purok 1,5,0,0,1,TRUE
+H-004,Ana Garcia,Purok 1,7,0,2,0,TRUE
+H-005,Jose Mendoza,Purok 2,4,1,0,1,FALSE
+H-006,Rosa Bautista,Purok 2,2,0,1,0,TRUE
+H-007,Carlos Ramos,Purok 2,5,1,0,0,FALSE
+H-008,Elena Flores,Purok 2,4,0,0,0,FALSE
+H-009,Miguel Torres,Purok 3,8,2,1,1,TRUE
+H-010,Lucia Cruz,Purok 3,3,0,1,0,FALSE
+H-011,Andres Villanueva,Purok 3,6,1,0,0,TRUE
+H-012,Teresa Aquino,Purok 3,4,0,0,1,FALSE
+H-013,Ramon Castillo,Purok 4,5,0,1,0,TRUE
+H-014,Cecilia Navarro,Purok 4,2,1,0,0,FALSE
+H-015,Manuel Fernandez,Purok 4,9,0,0,0,TRUE

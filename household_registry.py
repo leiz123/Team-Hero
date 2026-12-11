@@ -1,13 +1,78 @@
+import csv
 """Household registry operations for the Option C learning reference."""
 
-#from data_files import read_csv, write_csv
-import csv
-#from input_utils import ask_choice, ask_int, ask_text, ask_yes_no
+# input/helper functions
+def ask_choice(prompt, valid_choices):
+    while True:
+        answer = input(prompt).strip()
 
-with open("households.csv", "r") as file:
-        read_csv = csv.DictReader(file)
-with open("households.csv", "w") as file:
-        write_csv = csv.DictReader(file)
+        if answer in valid_choices:
+            return answer
+
+        print("Invalid choice. Please try again.")
+
+def ask_int(prompt, minimum=0, maximum=None):
+    while True:
+        answer = input(prompt).strip()
+
+        if not answer.isdecimal():
+            print("Please enter a valid whole number.")
+            continue
+
+        number = int(answer)
+
+        if number < minimum:
+            print(f"Please enter a number of at least {minimum}.")
+            continue
+
+        if maximum is not None and number > maximum:
+            print(f"Please enter a number not greater than {maximum}.")
+            continue
+
+        return number
+
+def ask_text(prompt):
+    while True:
+        answer = input(prompt).strip()
+
+        if answer != "":
+            return answer
+
+        print("Input cannot be empty.")
+
+def ask_yes_no(prompt):
+    while True:
+        answer = input(prompt + " (Yes/No): ").strip().lower()
+
+        if answer == "yes" or answer == "y":
+            return True
+        elif answer == "no" or answer == "n":
+            return False
+
+        print("Please enter Yes or No.")
+
+# csv read and write
+def read_csv(filename):
+    with open(filename, "r", newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+        return list(reader)
+
+
+def write_csv(filename, records):
+    if not records:
+        return
+
+    fieldnames = list(records[0].keys())
+
+    with open(filename, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(records)
+
+# with open("data/households.csv", "r") as file:
+#         read_csv = csv.DictReader(file)
+# with open("data/households.csv", "w") as file:
+#         write_csv = csv.DictReader(file)
 
 # Check whether the ID starts with H- and has at least three digits.
 def valid_household_id(household_id):
@@ -29,7 +94,7 @@ def get_household_id(household):
 # Load household records from the CSV file.
 def load_households():
     households = {}
-    rows = read_csv("households.csv")
+    rows = read_csv("data/households.csv")
 
     for row in rows:
         try:
@@ -63,12 +128,12 @@ def load_households():
             if not valid:
                 raise ValueError("invalid or inconsistent household figures")
 
-            if damaged != "yes" and damaged != "no":
+            if damaged != "true" and damaged != "false":
                 raise ValueError("invalid damaged flag or duplicate ID")
             if household_id in households:
                 raise ValueError("invalid damaged flag or duplicate ID")
 
-            if damaged == "yes":
+            if damaged == "true":
                 is_damaged = True
             else:
                 is_damaged = False
@@ -99,12 +164,12 @@ def save_households(households):
     for household in sorted_households:
         row = dict(household)
         if row["damaged"]:
-            row["damaged"] = "Yes"
+            row["damaged"] = "TRUE"
         else:
-            row["damaged"] = "No"
+            row["damaged"] = "FALSE"
         records.append(row)
 
-    write_csv("households.csv", records)
+    write_csv("data/households.csv", records)
 
 
 # Display the household registry.
@@ -263,4 +328,3 @@ def household_menu():
 
         else:
             remove_household(households)
-household_menu()

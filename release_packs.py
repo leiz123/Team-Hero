@@ -8,7 +8,7 @@ import best_pack
 def load_inventory():
     inventory = []
 
-    with open("inventory.csv", "r", newline="", encoding="utf-8") as file:
+    with open("data/inventory.csv", "r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
 
         for row in reader:
@@ -27,7 +27,7 @@ def load_inventory():
 
 # own function, replace in next version
 def save_inventory(inventory):
-    with open("inventory.csv", "w", newline="", encoding="utf-8") as file:
+    with open("data/inventory.csv", "w", newline="", encoding="utf-8") as file:
         fieldnames = [
             "item_id",
             "item_name",
@@ -54,7 +54,7 @@ def save_inventory(inventory):
 def load_households():
     households = []
 
-    with open("households.csv", "r", newline="", encoding="utf-8") as file:
+    with open("data/households.csv", "r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
 
         for row in reader:
@@ -104,8 +104,8 @@ def rank_households(households, group_settings):
 def get_served_households():
     served_households = []
 
-    if os.path.exists("distribution_log.csv"):
-        with open("distribution_log.csv", "r", newline="", encoding="utf-8") as file:
+    if os.path.exists("data/distribution_log.csv"):
+        with open("data/distribution_log.csv", "r", newline="", encoding="utf-8") as file:
             reader = csv.DictReader(file)
 
             for row in reader:
@@ -146,7 +146,7 @@ def calculate_pack_weight(pack):
     total_weight = 0
 
     for item in pack:
-        total_weight += float(item[3])
+        total_weight += float(item[4])
 
     return total_weight
 
@@ -154,7 +154,7 @@ def calculate_pack_value(pack):
     total_value = 0
 
     for item in pack:
-        total_value += float(item[4])
+        total_value += float(item[5])
 
     return total_value
 
@@ -165,8 +165,8 @@ def print_pack(pack):
 
     for item in pack:
         name = item[1]
-        weight = float(item[3])
-        value = float(item[4])
+        weight = float(item[4])
+        value = float(item[5])
 
         print(
             f"{name:<22} {weight:>8.2f} kg   P {value:>8.2f}"
@@ -189,14 +189,14 @@ def deduct_inventory(inventory, pack):
                 break
 
 def save_distribution_log(releases):
-    file_exists = os.path.exists("distribution_log.csv")
+    file_exists = os.path.exists("data/distribution_log.csv")
 
     if file_exists:
-        file_is_empty = os.path.getsize("distribution_log.csv") == 0
+        file_is_empty = os.path.getsize("data/distribution_log.csv") == 0
     else:
         file_is_empty = True
 
-    with open("distribution_log.csv", "a", newline="", encoding="utf-8") as file:
+    with open("data/distribution_log.csv", "a", newline="", encoding="utf-8") as file:
         fieldnames = [
             "date",
             "household_id",

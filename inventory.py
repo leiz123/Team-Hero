@@ -1,3 +1,178 @@
+import csv
+
+def load_inventory():
+    filename = "data/inventory.csv"
+    inventory = []
+
+    with open(filename, "r", newline="") as file:
+        inventoryreader = csv.DictReader(file)
+        
+        if inventoryreader.fieldnames is None:
+            print("Inventory file is empty. Please input")
+            return(inventory)
+    
+    with open(filename, "r", newline="") as file:
+        inventoryreader = csv.DictReader(file)
+
+        print(f"{'Name':^20} | {'Category':^15} | {'Quantity':^8} | {'Weight':^8} | {'Value':^10} |")
+
+
+        for row in inventoryreader:
+                item = {
+                    "name": row["item_name"],
+                    "category": row["category"],
+                    "quantity": int(row["quantity"]),
+                    "weight": float(row["weight"]),
+                    "value": float(row["value"])
+                }
+                
+                inventory.append(item)     
+                
+                if item["quantity"] == 0:
+                    print("Input quantity inventory on row number", inventoryreader.line_num,".") 
+                
+                print(f"{item['name']:^20} | {item['category']:^15} | {item['quantity']:^8} | {item['weight']:^8} | {item['value']:^10} |")      
+    return inventory
+#    if inventoryreader.fieldnames is None:
+#        print("Inventory file is empty. Please input")
+#        return(inventory)`
+
+def add_inventory():
+    inventory = load_inventory()
+    print()
+    while True:
+        found = False
+        item_name = input("Item name: ").strip()
+
+        for item in inventory: 
+            if item['name'].lower() == item_name.lower():
+                found = True
+                break
+
+        if found:
+            quantity = int(input("Additional quantity: "))
+            item["quantity"] += quantity
+
+        else:
+            category = input("Category: ")
+            quantity = int(input("Quantity: "))
+            weight = float(input("Weight: "))
+            value = float(input("Value: "))
+
+        if not found:
+            inventory.append(
+            {
+            "name": item_name,
+            "category": category,
+            "quantity": int(quantity),
+            "weight": float(weight),
+            "value": float(value)
+            }
+                )
+            
+        with open("data/inventory.csv", "w", newline="") as file:
+            fieldnames = ["item_name", "category", "quantity", "weight", "value"]
+            writer = csv.DictWriter(file, fieldnames=fieldnames)
+            writer.writeheader()
+
+            for row in inventory: 
+                writer.writerow({
+                    "item_name": row["name"],
+                    "category": row["category"],
+                    "quantity": row["quantity"],
+                    "weight": row["weight"],
+                    "value": row["value"]
+                })  
+
+        choice = input("Add another item? (y/n): ")
+
+        if choice.lower() != "y":
+         break
+
+    return inventory
+
+def edit_inventory():
+    inventory = load_inventory()
+    print()
+
+    item_name = input("Enter the item name to edit: ")
+
+    found = False
+
+    for item in inventory:
+        if item["name"].lower() == item_name.lower():
+            found = True
+            break
+
+    if found:
+        new_name = input("Enter new item name: ")
+        category = input("Enter new category: ")
+        weight = input("Enter new weight: ")
+        quantity = input("Enter new quantity: ")
+        value = input("Enter new value: ")
+
+        item["name"] = new_name
+        item["category"] = category
+        item["weight"] = float(weight)
+        item["quantity"] = int(quantity)
+        item["value"] = float(value)
+        
+    else:
+        print("Item not found.")
+
+
+       
+    with open("data/inventory.csv", "w", newline="") as file:
+        fieldnames = ["item_name", "category", "quantity", "weight", "value"]
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+
+        for row in inventory:
+            writer.writerow ({
+                "item_name": row["name"],
+                "category": row["category"],
+                "quantity": row["quantity"],
+                "weight": row["weight"],
+                "value": row["value"]
+                })
+
+    return inventory
+
+def remove_inventory():
+    inventory = load_inventory()
+
+    while True:
+        print("\n")
+        item_name = input("Which item do you want to remove? (Enter Name): ").strip()
+        print("\n")
+
+    
+        try:
+            for index, item in enumerate(inventory):
+                if item["name"].lower() == item_name.lower():
+                    inventory.pop(index)
+
+                    with open("data/inventory.csv", "w", newline="") as file:
+                        fieldnames = ["item_name", "category", "quantity", "weight", "value"]
+                        writer = csv.DictWriter(file, fieldnames=fieldnames)
+                        writer.writeheader()
+                        for row in inventory:
+                            writer.writerow({
+                                "item_name": row["name"],
+                                "category": row["category"],
+                                "quantity": row["quantity"],
+                                "weight": row["weight"],
+                                "value": row["value"]
+                            })
+                    
+                    updated = load_inventory()
+                    print()
+                    return updated
+
+            raise ValueError("Item not found. Please try again.")
+          
+        except ValueError as e:
+            print(e)
 
 def inventory_menu():
     while True:
@@ -8,48 +183,17 @@ def inventory_menu():
         print("[4] Remove item")
         print("[5] Exit")
 
-        choice = int(input("Enter choice (1-5):"))
+        choice = str(input("Enter choice (1-5):"))
         
-        if choice == 1:
-            # Pseudocode for viewing inventory
-            # 1. Load data/inventory.csv
-            # 2. Print the inventory data in a readable format
-            # 3. Return to the inventory menu
-            import load_inventory
-            load_inventory.load_inventory()
-        elif choice == 2:
-            # Pseudocode for adding an item
-            # 1. Prompt user for item details (name, weight, quantity, etc.)
-            # 2. Append the new item to data/inventory.csv
-            # 3. Print a confirmation message
-            # 4. Return to the inventory menu
-            # edge cases:
-            # - missing item detail (missing name, weight, quantity, etc)
-            # - incorrect input type (for example, weight = 123CAT456DOG - how can we prevent this input?)
-            # - negative number input for weight, quantity, value
-            import add_inventory
-        elif choice == 3:
-            # Pseudocode for updating an item
-            # 1. Prompt user for the item to update (item name)
-            # 2. Prompt user for new item details
-            # 3. Update the item in data/inventory.csv
-            # 4. Print a confirmation message
-            # 5. Return to the inventory menu
-            # edge cases:
-            # - missing item detail (missing name, weight, quantity, etc)
-            # - incorrect input type (for example, weight = 123CAT456DOG - how can we prevent this input?)
-            # - negative number input for weight, quantity, value
-            import edit_inventory
-        elif choice == 4:
-            # Pseudocode for removing an item
-            # 1. Prompt user for the item to remove (ask for item name? if yes, what if there are multiple items with same item name?)
-            # 2. Remove the item from data/inventory.csv
-            # 3. Print a confirmation message
-            # 4. Return to the inventory menu
-            # edge cases:
-            # - attempt to remove non-existing item
-            import remove_inventory
-        elif choice == 5:
+        if choice == "1":
+            load_inventory()
+        elif choice == "2":
+            add_inventory()
+        elif choice == "3":
+            edit_inventory()
+        elif choice == "4":
+            remove_inventory()
+        elif choice == "5":
             print("Exit ")
             break
         else:

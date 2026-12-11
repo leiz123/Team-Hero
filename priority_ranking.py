@@ -3,8 +3,8 @@
 #       https://docs.python.org/3/library/csv.html
 #       https://docs.python.org/3/builtins/functions.html#sorted
 
-# This program assumes "households.csv" is valid
-# This will generate a csv file named "ranked_households.csv" as final output
+# This program assumes "data/households.csv" is valid
+# This will generate a csv file named "data/ranked_households.csv" as final output
 
 import csv
 from settings import get_group_settings
@@ -12,9 +12,9 @@ from settings import get_group_settings
 GROUP_SEED = 10292
 
 def load_households():
-    """Reads households.csv then returns list of household dictionaries."""
+    """Reads data/households.csv then returns list of household dictionaries."""
     households = []
-    with open("households.csv", "r") as file:
+    with open("data/households.csv", "r") as file:
         reader = csv.DictReader(file)
         for row in reader:
             row["members"] = int(row["members"])
@@ -60,7 +60,7 @@ def rank_households(households, seed):
 def save_rankings(households):
     """Receives ranked households then saves CSV and returns its filename."""
    
-    filename = "ranked_households.csv"
+    filename = "data/ranked_households.csv"
     with open(filename, "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Rank", "Household ID", "Family Head", "Purok", "Members", "Priority Score"])
@@ -77,7 +77,7 @@ filename = save_rankings(ranked)
 print("Ranking saved to", filename)
 
 def print_ranking():
-    with open("ranked_households.csv", "r", newline="") as file:
+    with open("data/ranked_households.csv", "r", newline="") as file:
             reader = csv.DictReader(file)
     
             print(f"{'Rank':^8} | {'Household ID':^15} | {'Family Head':^25} | {'Purok':^10} | {'Members':^8} | {'Priority Score':^15} |")
