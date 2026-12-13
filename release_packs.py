@@ -1,75 +1,60 @@
-import csv
 import os
 from datetime import date
 import settings
 import best_pack
+from csv_utils import read_csv, write_csv, append_csv
 
-# own function, replace in next version
 def load_inventory():
     inventory = []
+    rows = read_csv("data/inventory.csv")
 
-    with open("data/inventory.csv", "r", newline="", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
+    for row in rows:
+        item = [
+            row["item_id"],
+            row["item_name"],
+            int(row["quantity"]),
+            float(row["weight"]),
+            float(row["value"]),
+            row["category"]
+        ]
 
-        for row in reader:
-            item = [
-                row["item_id"],
-                row["item_name"],
-                int(row["quantity"]),
-                float(row["weight"]),
-                float(row["value"]),
-                row["category"]
-            ]
-
-            inventory.append(item)
+        inventory.append(item)
 
     return inventory
 
-# own function, replace in next version
 def save_inventory(inventory):
-    with open("data/inventory.csv", "w", newline="", encoding="utf-8") as file:
-        fieldnames = [
-            "item_id",
-            "item_name",
-            "category",
-            "quantity",
-            "weight",
-            "value"
-        ]
+    records = []
 
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
+    for item in inventory:
+        records.append({
+            "item_id": item[0],
+            "item_name": item[1],
+            "category": item[5],
+            "quantity": item[2],
+            "weight": item[3],
+            "value": item[4]
+        })
 
-        for item in inventory:
-            writer.writerow({
-                "item_id": item[0],
-                "item_name": item[1],
-                "category": item[5],
-                "quantity": item[2],
-                "weight": item[3],
-                "value": item[4]
-            })
+    fieldnames = ["item_id","item_name","category","quantity","weight","value"]
+    write_csv("data/inventory.csv", records, fieldnames)
 
-# own function, replace in next version
 def load_households():
     households = []
+    rows = read_csv("data/households.csv")
 
-    with open("data/households.csv", "r", newline="", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
+    for row in rows:
+        household = {
+            "household_id": row["household_id"],
+            "family_head": row["family_head"],
+            "purok": row["purok"],
+            "members": int(row["members"]),
+            "seniors": int(row["seniors"]),
+            "infants": int(row["infants"]),
+            "pwds": int(row["pwds"]),
+            "damaged": row["damaged"].strip().upper() == "TRUE"
+        }
 
-        for row in reader:
-            household = {
-                "household_id": row["household_id"],
-                "family_head": row["family_head"],
-                "purok": row["purok"],
-                "members": int(row["members"]),
-                "seniors": int(row["seniors"]),
-                "infants": int(row["infants"]),
-                "pwds": int(row["pwds"]),
-                "damaged": row["damaged"].strip().upper() == "TRUE"
-            }
-
-            households.append(household)
+        households.append(household)
 
     return households
 
@@ -100,16 +85,15 @@ def rank_households(households, group_settings):
 
     return households
 
-# own function, replace in next version
 def get_served_households():
     served_households = []
+    filename = "data/distribution_log.csv"
 
-    if os.path.exists("data/distribution_log.csv"):
-        with open("data/distribution_log.csv", "r", newline="", encoding="utf-8") as file:
-            reader = csv.DictReader(file)
+    if os.path.exists(filename):
+        records = read_csv(filename)
 
-            for row in reader:
-                served_households.append(row["household_id"])
+        for row in records:
+            served_households.append(row["household_id"])
 
     return served_households
 
@@ -130,8 +114,8 @@ def build_best_pack(inventory, maximum_weight):
 
         rows.append(row)
 
-    # Sort items by weight, lightest first
-    rows.sort(key=lambda row: float(row[4]))
+    # Sort items by value
+    rows.sort(key=lambda row: float(row[5]))
 
     # Pass the prepared inventory to best_pack.py
     best_pack.rows = rows
@@ -189,28 +173,9 @@ def deduct_inventory(inventory, pack):
                 break
 
 def save_distribution_log(releases):
-    file_exists = os.path.exists("data/distribution_log.csv")
+    fieldnames = ["date", "household_id", "items","total_weight"]
 
-    if file_exists:
-        file_is_empty = os.path.getsize("data/distribution_log.csv") == 0
-    else:
-        file_is_empty = True
-
-    with open("data/distribution_log.csv", "a", newline="", encoding="utf-8") as file:
-        fieldnames = [
-            "date",
-            "household_id",
-            "items",
-            "total_weight"
-        ]
-
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-
-        if file_is_empty:
-            writer.writeheader()
-
-        for release in releases:
-            writer.writerow(release)
+    append_csv("data/distribution_log.csv", releases, fieldnames)
 
 def ask_household_count(maximum_households):
     while True:

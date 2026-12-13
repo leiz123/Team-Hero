@@ -1,19 +1,9 @@
-import csv
+from csv_utils import read_csv
 from settings import get_group_settings
-with open("data/inventory.csv", mode="r", newline="", encoding="utf-8") as file:
-    rows = list(csv.reader(file))
-
-
-header = rows[0]
-data_rows = rows[1:]
-sorted_column = sorted(data_rows, key=lambda row: float(row[5]))
-# rows = [header] + sorted_column
-rows = []
 
 seed=10292
+rows=[]
 pack=[]
-n= sum(1 for row in rows)-1
-limit=get_group_settings(seed)[0]
 
 def knapsack(n,limit):
     if n < 0 or limit <= 0:
@@ -25,34 +15,36 @@ def knapsack(n,limit):
     if weight <= limit and qty>0:
         pack.append(rows[n])
         limit-=weight
-        #qty-=1 - deducted only when released
-        # return knapsack (n-1,limit)
 
-    # else:
     return knapsack (n-1,limit)
-
 
 def build_best_pack_standalone():
     global rows, pack
+    records = read_csv("data/inventory.csv")
+    rows = []
 
-    with open("data/inventory.csv", mode="r", newline="", encoding="utf-8") as file:
-        inventory_rows = list(csv.reader(file))
+    for record in records:
+        row = [
+            record["item_id"],
+            record["item_name"],
+            record["category"],
+            record["quantity"],
+            record["weight"],
+            record["value"]
+        ]
 
-    header = inventory_rows[0]
-    data_rows = inventory_rows[1:]
+        rows.append(row)
 
     # Sort inventory in ascending order
-    sorted_column = sorted(data_rows, key=lambda row: float(row[4]))
+    rows.sort(key=lambda row: float(row[5])) #changed from column 4 (weight) to column 5 (value)
 
-    # inventory data without header
-    rows = sorted_column
     pack = []
-
+    limit = get_group_settings(seed)[0]
     n = len(rows) - 1
 
     knapsack(n, limit)
-    
-# knapsack(n,limit)
+
+    return pack
 
 
 def print_best_pack():

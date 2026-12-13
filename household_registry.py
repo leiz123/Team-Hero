@@ -1,4 +1,4 @@
-import csv
+from csv_utils import read_csv, write_csv
 """Household registry operations for the Option C learning reference."""
 
 # input/helper functions
@@ -51,29 +51,6 @@ def ask_yes_no(prompt):
 
         print("Please enter Yes or No.")
 
-# csv read and write
-def read_csv(filename):
-    with open(filename, "r", newline="", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
-        return list(reader)
-
-
-def write_csv(filename, records):
-    if not records:
-        return
-
-    fieldnames = list(records[0].keys())
-
-    with open(filename, "w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(records)
-
-# with open("data/households.csv", "r") as file:
-#         read_csv = csv.DictReader(file)
-# with open("data/households.csv", "w") as file:
-#         write_csv = csv.DictReader(file)
-
 # Check whether the ID starts with H- and has at least three digits.
 def valid_household_id(household_id):
     if not household_id.startswith("H-"):
@@ -85,11 +62,9 @@ def valid_household_id(household_id):
 
     return digits.isdecimal()
 
-
 # Used when sorting household records by ID.
 def get_household_id(household):
     return household["household_id"]
-
 
 # Load household records from the CSV file.
 def load_households():
@@ -155,7 +130,6 @@ def load_households():
 
     return households
 
-
 # Save all household records to the CSV file.
 def save_households(households):
     records = []
@@ -169,8 +143,12 @@ def save_households(households):
             row["damaged"] = "FALSE"
         records.append(row)
 
-    write_csv("data/households.csv", records)
+    if not records:
+        return
 
+    fieldnames = ["household_id","family_head","purok","members","seniors","infants","pwds","damaged"]
+
+    write_csv("data/households.csv", records, fieldnames)
 
 # Display the household registry.
 def print_households(households):
@@ -201,7 +179,6 @@ def print_households(households):
         print(f"{household_id:7s} {head:22s} {purok:19s} "
               f"{members:4d} {seniors:3d} {infants:3d} "
               f"{pwds:3d} {damaged:>7s}")
-
 
 # Ask the user for household information.
 def prompt_household_details(household_id):
@@ -234,7 +211,6 @@ def prompt_household_details(household_id):
 
     return household
 
-
 # Add a new household.
 def add_household(households):
     household_id = ask_text("New household ID (e.g., H-010): ")
@@ -253,7 +229,6 @@ def add_household(households):
     save_households(households)
     print("New household saved.")
 
-
 # Update an existing household.
 def edit_household(households):
     household_id = ask_text("Household ID to update: ")
@@ -268,7 +243,6 @@ def edit_household(households):
     households[household_id] = household
     save_households(households)
     print("Household updated.")
-
 
 # Remove a household that has not received relief packs.
 def remove_household(households):
@@ -293,7 +267,6 @@ def remove_household(households):
         print("Household removed.")
     else:
         print("Removal cancelled.")
-
 
 # Show the household registry menu until the user chooses Back.
 def household_menu():

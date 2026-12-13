@@ -6,7 +6,7 @@
 # This program assumes "data/households.csv" is valid
 # This will generate a csv file named "data/ranked_households.csv" as final output
 
-import csv
+from csv_utils import read_csv, write_csv
 from settings import get_group_settings
 
 GROUP_SEED = 10292
@@ -14,15 +14,15 @@ GROUP_SEED = 10292
 def load_households():
     """Reads data/households.csv then returns list of household dictionaries."""
     households = []
-    with open("data/households.csv", "r") as file:
-        reader = csv.DictReader(file)
-        for row in reader:
-            row["members"] = int(row["members"])
-            row["infants"] = int(row["infants"])
-            row["seniors"] = int(row["seniors"])
-            row["pwds"] = int(row["pwds"])
-            row["damaged"] = row["damaged"].strip().upper() == "TRUE"
-            households.append(row)
+    rows = read_csv("data/households.csv")
+
+    for row in rows:
+        row["members"] = int(row["members"])
+        row["infants"] = int(row["infants"])
+        row["seniors"] = int(row["seniors"])
+        row["pwds"] = int(row["pwds"])
+        row["damaged"] = row["damaged"].strip().upper() == "TRUE"
+        households.append(row)
 
     return households
 
@@ -32,10 +32,9 @@ def ranking_key(household):
     
     return (household["priority_score"], household["members"])
 
-
 def rank_households(households, seed):
     """Receives household records and seed then returns the ranked list."""
-   
+
     settings = get_group_settings(seed)
     infant_points = settings[1]
     senior_points = settings[2]
@@ -56,42 +55,55 @@ def rank_households(households, seed):
         rank += 1
     return households
 
-
 def save_rankings(households):
     """Receives ranked households then saves CSV and returns its filename."""
    
     filename = "data/ranked_households.csv"
-    with open(filename, "w", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(["Rank", "Household ID", "Family Head", "Purok", "Members", "Priority Score"])
-        for household in households:
-            writer.writerow([household["rank"], household["household_id"], household["family_head"], household["purok"], household["members"], household["priority_score"]])
+    fieldnames = ["Rank", "Household ID","Family Head", "Purok", "Members", "Priority Score"]
+    records = []
+
+    for household in households:
+        records.append({
+            "Rank": household["rank"],
+            "Household ID": household["household_id"],
+            "Family Head": household["family_head"],
+            "Purok": household["purok"],
+            "Members": household["members"],
+            "Priority Score": household["priority_score"]
+        })
+
+    write_csv(filename, records, fieldnames)
+
     return filename
 
-# Sample Run
-households = load_households()
-ranked = rank_households(households, GROUP_SEED)
-filename = save_rankings(ranked)
+def generate_rankings():
+    households = load_households()
+    ranked = rank_households(households, GROUP_SEED)
+    filename = save_rankings(ranked)
 
-# This must print if a csv file has been succesfully created.
-print("Ranking saved to", filename)
+    # This must print if a csv file has been succesfully created.
+    print("Ranking saved to", filename)
+
+    return ranked
 
 def print_ranking():
-    with open("data/ranked_households.csv", "r", newline="") as file:
-            reader = csv.DictReader(file)
+    rows = read_csv("data/ranked_households.csv")
+
+    if not rows:
+         print("No records found.")
+         return
     
-            print(f"{'Rank':^8} | {'Household ID':^15} | {'Family Head':^25} | {'Purok':^10} | {'Members':^8} | {'Priority Score':^15} |")
-    
-            for row in reader:
-                    house = {
-                        "Rank": row["Rank"],
-                        "Household ID": row["Household ID"],
-                        "Family Head": (row["Family Head"]),
-                        "Purok": (row["Purok"]),
-                        "Members": (row["Members"]),
-                        "Priority Score": (row["Priority Score"])
-                    }
-                        
-                    if len(house) == 0:
-                        print("No records found.") 
-                    print(f"{house['Rank']:^8} | {house['Household ID']:^15} | {house['Family Head']:^25} | {house['Purok']:^10} | {house['Members']:^8} | {house['Priority Score']:^15} |")
+    print(f"{'Rank':^8} | {'Household ID':^15} | {'Family Head':^25} | {'Purok':^10} | {'Members':^8} | {'Priority Score':^15} |")
+
+    for row in rows:
+        house = {
+            "Rank": row["Rank"],
+            "Household ID": row["Household ID"],
+            "Family Head": row["Family Head"],
+            "Purok": row["Purok"],
+            "Members": row["Members"],
+            "Priority Score": row["Priority Score"]
+        }
+
+        print(f"{house['Rank']:^8} | {house['Household ID']:^15} | {house['Family Head']:^25} | {house['Purok']:^10} | {house['Members']:^8} | {house['Priority Score']:^15} |")
+

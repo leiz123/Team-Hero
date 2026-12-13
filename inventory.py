@@ -1,41 +1,33 @@
-import csv
+from csv_utils import read_csv, write_csv
 
 def load_inventory():
     filename = "data/inventory.csv"
     inventory = []
+    rows = read_csv(filename)
 
-    with open(filename, "r", newline="") as file:
-        inventoryreader = csv.DictReader(file)
+    if not rows:
+        print("Inventory file is empty. Please input")
+        return inventory
+
+    print(f"{'Name':^20} | {'Category':^15} | {'Quantity':^8} | {'Weight':^8} | {'Value':^10} |")
+
+    for row in rows:
+        item = {
+            "name": row["item_name"],
+            "category": row["category"],
+            "quantity": int(row["quantity"]),
+            "weight": float(row["weight"]),
+            "value": float(row["value"])
+        }
+                
+        inventory.append(item)     
+                
+        if item["quantity"] == 0:
+            print("Input quantity inventory on row number", len(inventory) + 1,".") 
         
-        if inventoryreader.fieldnames is None:
-            print("Inventory file is empty. Please input")
-            return(inventory)
+        print(f"{item['name']:^20} | {item['category']:^15} | {item['quantity']:^8} | {item['weight']:^8} | {item['value']:^10} |")      
     
-    with open(filename, "r", newline="") as file:
-        inventoryreader = csv.DictReader(file)
-
-        print(f"{'Name':^20} | {'Category':^15} | {'Quantity':^8} | {'Weight':^8} | {'Value':^10} |")
-
-
-        for row in inventoryreader:
-                item = {
-                    "name": row["item_name"],
-                    "category": row["category"],
-                    "quantity": int(row["quantity"]),
-                    "weight": float(row["weight"]),
-                    "value": float(row["value"])
-                }
-                
-                inventory.append(item)     
-                
-                if item["quantity"] == 0:
-                    print("Input quantity inventory on row number", inventoryreader.line_num,".") 
-                
-                print(f"{item['name']:^20} | {item['category']:^15} | {item['quantity']:^8} | {item['weight']:^8} | {item['value']:^10} |")      
     return inventory
-#    if inventoryreader.fieldnames is None:
-#        print("Inventory file is empty. Please input")
-#        return(inventory)`
 
 def add_inventory():
     inventory = load_inventory()
@@ -60,34 +52,31 @@ def add_inventory():
             value = float(input("Value: "))
 
         if not found:
-            inventory.append(
-            {
+            inventory.append({
             "name": item_name,
             "category": category,
             "quantity": int(quantity),
             "weight": float(weight),
             "value": float(value)
-            }
-                )
-            
-        with open("data/inventory.csv", "w", newline="") as file:
-            fieldnames = ["item_name", "category", "quantity", "weight", "value"]
-            writer = csv.DictWriter(file, fieldnames=fieldnames)
-            writer.writeheader()
+            })
 
-            for row in inventory: 
-                writer.writerow({
-                    "item_name": row["name"],
-                    "category": row["category"],
-                    "quantity": row["quantity"],
-                    "weight": row["weight"],
-                    "value": row["value"]
-                })  
+        records = []
 
+        for row in inventory: 
+            records.append({
+                "item_name": row["name"],
+                "category": row["category"],
+                "quantity": row["quantity"],
+                "weight": row["weight"],
+                "value": row["value"]
+            })  
+
+        fieldnames = ["item_name", "category", "quantity", "weight", "value"]
+        write_csv("data/inventory.csv", records, fieldnames)
         choice = input("Add another item? (y/n): ")
 
         if choice.lower() != "y":
-         break
+            break
 
     return inventory
 
@@ -120,22 +109,19 @@ def edit_inventory():
     else:
         print("Item not found.")
 
+    records = []
 
-       
-    with open("data/inventory.csv", "w", newline="") as file:
-        fieldnames = ["item_name", "category", "quantity", "weight", "value"]
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
+    for row in inventory:
+        records.append({
+            "item_name": row["name"],
+            "category": row["category"],
+            "quantity": row["quantity"],
+            "weight": row["weight"],
+            "value": row["value"]
+        })
 
-        for row in inventory:
-            writer.writerow ({
-                "item_name": row["name"],
-                "category": row["category"],
-                "quantity": row["quantity"],
-                "weight": row["weight"],
-                "value": row["value"]
-                })
-
+    fieldnames = ["item_name", "category", "quantity", "weight", "value"]
+    write_csv("data/inventory.csv", records, fieldnames)
     return inventory
 
 def remove_inventory():
@@ -146,24 +132,24 @@ def remove_inventory():
         item_name = input("Which item do you want to remove? (Enter Name): ").strip()
         print("\n")
 
-    
         try:
             for index, item in enumerate(inventory):
                 if item["name"].lower() == item_name.lower():
                     inventory.pop(index)
 
-                    with open("data/inventory.csv", "w", newline="") as file:
-                        fieldnames = ["item_name", "category", "quantity", "weight", "value"]
-                        writer = csv.DictWriter(file, fieldnames=fieldnames)
-                        writer.writeheader()
-                        for row in inventory:
-                            writer.writerow({
-                                "item_name": row["name"],
-                                "category": row["category"],
-                                "quantity": row["quantity"],
-                                "weight": row["weight"],
-                                "value": row["value"]
-                            })
+                    records = []
+
+                    for row in inventory:
+                        records.append({
+                            "item_name": row["name"],
+                            "category": row["category"],
+                            "quantity": row["quantity"],
+                            "weight": row["weight"],
+                            "value": row["value"]
+                        })
+
+                    fieldnames = ["item_name", "category", "quantity", "weight", "value"]
+                    write_csv("data/inventory.csv", records, fieldnames)
                     
                     updated = load_inventory()
                     print()
