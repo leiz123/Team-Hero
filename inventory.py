@@ -1,4 +1,5 @@
 from csv_utils import read_csv, write_csv
+from helper_utils import ask_int
 
 def load_inventory():
     filename = "data/inventory.csv"
@@ -9,10 +10,11 @@ def load_inventory():
         print("Inventory file is empty. Please input")
         return inventory
 
-    print(f"{'Name':^20} | {'Category':^15} | {'Quantity':^8} | {'Weight':^8} | {'Value':^10} |")
+    print(f"{'Item ID':^10} | {'Name':^20} | {'Category':^15} | {'Quantity':^8} | {'Weight':^8} | {'Value':^10} |")
 
     for row in rows:
         item = {
+            "item_id": row["item_id"],
             "name": row["item_name"],
             "category": row["category"],
             "quantity": int(row["quantity"]),
@@ -22,97 +24,51 @@ def load_inventory():
                 
         inventory.append(item)     
                 
-        if item["quantity"] == 0:
-            print("Input quantity inventory on row number", len(inventory) + 1,".") 
-        
-        print(f"{item['name']:^20} | {item['category']:^15} | {item['quantity']:^8} | {item['weight']:^8} | {item['value']:^10} |")      
+        print(f"{item['item_id']:^10} | {item['name']:^20} | {item['category']:^15} | {item['quantity']:^8} | {item['weight']:^8} | {item['value']:^10} |")      
     
     return inventory
 
 def add_inventory():
     inventory = load_inventory()
     print()
-    while True:
-        found = False
-        item_name = input("Item name: ").strip()
 
-        for item in inventory: 
-            if item['name'].lower() == item_name.lower():
+    while True:
+        item_id = input("Item ID: ").strip()
+
+        found = False
+
+        for item in inventory:
+            if item["item_id"].lower() == item_id.lower():
                 found = True
                 break
 
-        if found:
-            quantity = int(input("Additional quantity: "))
-            item["quantity"] += quantity
-
+        if item_id == "":
+            print("Item ID cannot be empty.")
+        elif found:
+            print("Item ID already exists. Please enter another ID.")
         else:
-            category = input("Category: ")
-            quantity = int(input("Quantity: "))
-            weight = float(input("Weight: "))
-            value = float(input("Value: "))
-
-        if not found:
-            inventory.append({
-            "name": item_name,
-            "category": category,
-            "quantity": int(quantity),
-            "weight": float(weight),
-            "value": float(value)
-            })
-
-        records = []
-
-        for row in inventory: 
-            records.append({
-                "item_name": row["name"],
-                "category": row["category"],
-                "quantity": row["quantity"],
-                "weight": row["weight"],
-                "value": row["value"]
-            })  
-
-        fieldnames = ["item_name", "category", "quantity", "weight", "value"]
-        write_csv("data/inventory.csv", records, fieldnames)
-        choice = input("Add another item? (y/n): ")
-
-        if choice.lower() != "y":
             break
 
-    return inventory
+    item_name = input("Item name: ")
+    category = input("Category: ")
+    quantity = ask_int("Quantity: ")
+    weight = ask_int("Weight: ")
+    value = ask_int("Value: ")
 
-def edit_inventory():
-    inventory = load_inventory()
-    print()
-
-    item_name = input("Enter the item name to edit: ")
-
-    found = False
-
-    for item in inventory:
-        if item["name"].lower() == item_name.lower():
-            found = True
-            break
-
-    if found:
-        new_name = input("Enter new item name: ")
-        category = input("Enter new category: ")
-        weight = input("Enter new weight: ")
-        quantity = input("Enter new quantity: ")
-        value = input("Enter new value: ")
-
-        item["name"] = new_name
-        item["category"] = category
-        item["weight"] = float(weight)
-        item["quantity"] = int(quantity)
-        item["value"] = float(value)
-        
-    else:
-        print("Item not found.")
+    inventory.append({
+        "item_id": item_id,
+        "name": item_name,
+        "category": category,
+        "quantity": quantity,
+        "weight": weight,
+        "value": value
+    })
 
     records = []
 
     for row in inventory:
         records.append({
+            "item_id": row["item_id"],
             "item_name": row["name"],
             "category": row["category"],
             "quantity": row["quantity"],
@@ -120,45 +76,91 @@ def edit_inventory():
             "value": row["value"]
         })
 
-    fieldnames = ["item_name", "category", "quantity", "weight", "value"]
+    fieldnames = ["item_id","item_name","category","quantity","weight","value"]
     write_csv("data/inventory.csv", records, fieldnames)
+
+    return inventory
+
+def edit_inventory():
+    inventory = load_inventory()
+    print()
+
+    item_id = input("Enter the Item ID to edit: ").strip()
+    found = False
+
+    for item in inventory:
+        if item["item_id"].lower() == item_id.lower():
+            found = True
+            break
+
+    if found:
+        new_name = input("Enter new item name: ")
+        new_category = input("Enter new category: ")
+        new_quantity = ask_int("Quantity: ")
+        new_weight = ask_int("Weight: ")
+        new_value = ask_int("Value: ")
+
+        item["name"] = new_name
+        item["category"] = new_category
+        item["weight"] = new_weight
+        item["quantity"] = new_quantity
+        item["value"] = new_value
+
+        print("Inventory item updated successfully.")
+
+    else:
+        print("Item ID not found.")
+
+    records = []
+
+    for row in inventory:
+        records.append({
+            "item_id": row["item_id"],
+            "item_name": row["name"],
+            "category": row["category"],
+            "quantity": row["quantity"],
+            "weight": row["weight"],
+            "value": row["value"]
+        })
+
+    fieldnames = ["item_id","item_name","category","quantity","weight","value"]
+    write_csv("data/inventory.csv", records, fieldnames)
+
     return inventory
 
 def remove_inventory():
     inventory = load_inventory()
 
     while True:
-        print("\n")
-        item_name = input("Which item do you want to remove? (Enter Name): ").strip()
-        print("\n")
+        item_id = input("Enter the Item ID to remove: ").strip()
+        found = False
 
-        try:
-            for index, item in enumerate(inventory):
-                if item["name"].lower() == item_name.lower():
-                    inventory.pop(index)
+        for index, item in enumerate(inventory):
+            if item["item_id"].lower() == item_id.lower():
+                found = True
+                inventory.pop(index)
+                break
 
-                    records = []
+        if found:
+            records = []
 
-                    for row in inventory:
-                        records.append({
-                            "item_name": row["name"],
-                            "category": row["category"],
-                            "quantity": row["quantity"],
-                            "weight": row["weight"],
-                            "value": row["value"]
-                        })
+            for row in inventory:
+                records.append({
+                    "item_id": row["item_id"],
+                    "item_name": row["name"],
+                    "category": row["category"],
+                    "quantity": row["quantity"],
+                    "weight": row["weight"],
+                    "value": row["value"]
+                })
 
-                    fieldnames = ["item_name", "category", "quantity", "weight", "value"]
-                    write_csv("data/inventory.csv", records, fieldnames)
-                    
-                    updated = load_inventory()
-                    print()
-                    return updated
+            fieldnames = ["item_id","item_name","category","quantity","weight","value"]
 
-            raise ValueError("Item not found. Please try again.")
-          
-        except ValueError as e:
-            print(e)
+            write_csv("data/inventory.csv", records, fieldnames)
+            print("Inventory item removed successfully.")
+            return inventory
+        else:
+            print("Item ID not found. Please try again.")
 
 def inventory_menu():
     while True:

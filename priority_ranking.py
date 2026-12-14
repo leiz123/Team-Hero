@@ -7,9 +7,7 @@
 # This will generate a csv file named "data/ranked_households.csv" as final output
 
 from csv_utils import read_csv, write_csv
-from settings import get_group_settings
-
-GROUP_SEED = 10292
+from settings import get_group_settings, GROUP_SEED
 
 def load_households():
     """Reads data/households.csv then returns list of household dictionaries."""
@@ -86,24 +84,9 @@ def generate_rankings():
 
     return ranked
 
-def print_ranking():
-    rows = read_csv("data/ranked_households.csv")
-
-    if not rows:
-         print("No records found.")
-         return
-    
+def print_ranking(ranked):
     print(f"{'Rank':^8} | {'Household ID':^15} | {'Family Head':^25} | {'Purok':^10} | {'Members':^8} | {'Priority Score':^15} |")
 
-    for row in rows:
-        house = {
-            "Rank": row["Rank"],
-            "Household ID": row["Household ID"],
-            "Family Head": row["Family Head"],
-            "Purok": row["Purok"],
-            "Members": row["Members"],
-            "Priority Score": row["Priority Score"]
-        }
-
-        print(f"{house['Rank']:^8} | {house['Household ID']:^15} | {house['Family Head']:^25} | {house['Purok']:^10} | {house['Members']:^8} | {house['Priority Score']:^15} |")
+    for household in ranked:
+        print(f"{household['rank']:^8} | {household['household_id']:^15} | {household['family_head']:^25} | {household['purok']:^10} | {household['members']:^8} | {household['priority_score']:^15} |")
 

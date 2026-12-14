@@ -1,3 +1,5 @@
+GROUP_SEED = 10292
+
 def get_group_settings(seed):
     maximum_pack_weight = 5 + (seed % 4)
     points_per_infant = 2 + (seed % 3)

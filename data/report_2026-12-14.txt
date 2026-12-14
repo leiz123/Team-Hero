@@ -1,0 +1,58 @@
+========================================================================
+BAYANIHAN RELIEF PACK PLANNER
+DISTRIBUTION AND INVENTORY REPORT
+========================================================================
+Barangay: San Roque
+Date Generated: 2026-12-14
+
+1. HOUSEHOLDS NOT YET SERVED
+------------------------------------------------------------------------
+All registered households have been served.
+
+Total households not yet served: 0
+
+2. REMAINING STOCK BY CATEGORY
+------------------------------------------------------------------------
+
+Category: Food
+Remaining units: 13
+  - Rice (3 kg): 0 units
+  - Canned Sardines: 3 units
+  - Instant Noodles: 9 units
+  - Coffee and Sugar: 1 units
+
+Category: Hygiene
+Remaining units: 1
+  - Hygiene Kit: 0 units
+  - Bath Soap Pack: 1 units
+
+Category: Medicine
+Remaining units: 0
+  - Medicine Kit: 0 units
+
+Category: Shelter
+Remaining units: 0
+  - Blanket: 0 units
+  - Sleeping Mat: 0 units
+
+Category: Water
+Remaining units: 0
+  - Bottled Water (4 L): 0 units
+
+TOTAL REMAINING STOCK: 14 units
+TOTAL ITEM TYPES: 10
+
+3. SUMMARY PER PUROK
+------------------------------------------------------------------------
+Purok                 Households      Served    Not Served
+------------------------------------------------------------------------
+Purok 1                        4           4             0
+Purok 2                        4           4             0
+Purok 3                        4           4             0
+Purok 4                        3           3             0
+------------------------------------------------------------------------
+TOTAL                         15          15             0
+
+========================================================================
+END OF REPORT
+========================================================================

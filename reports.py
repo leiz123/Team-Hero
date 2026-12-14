@@ -10,7 +10,6 @@ import csv
 import os
 from datetime import date
 
-
 def get_data_file(filename):
     """Use the project's data folder; fall back to the current folder for testing."""
     data_path = os.path.join("data", filename)
@@ -19,7 +18,6 @@ def get_data_file(filename):
         return data_path
 
     return filename
-
 
 def read_csv_file(filename, required_columns):
     """Read a CSV file and check that its required columns are present."""
@@ -43,7 +41,6 @@ def read_csv_file(filename, required_columns):
             )
 
         return list(reader)
-
 
 def generate_reports(inventory=None, households=None):
     """
@@ -251,7 +248,7 @@ def generate_reports(inventory=None, households=None):
     report.append("=" * 72)
 
     # STEP 8: Save the report to a text file.
-    filename = "report_" + report_date + ".txt"
+    filename = "data/report_" + report_date + ".txt"
 
     try:
         with open(filename, "w", encoding="utf-8") as file:

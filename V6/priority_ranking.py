@@ -1,0 +1,92 @@
+# Disclaimer:
+#       The following websites were used as reference:
+#       https://docs.python.org/3/library/csv.html
+#       https://docs.python.org/3/builtins/functions.html#sorted
+
+# This program assumes "data/households.csv" is valid
+# This will generate a csv file named "data/ranked_households.csv" as final output
+
+from csv_utils import read_csv, write_csv
+from settings import get_group_settings, GROUP_SEED
+
+def load_households():
+    """Reads data/households.csv then returns list of household dictionaries."""
+    households = []
+    rows = read_csv("data/households.csv")
+
+    for row in rows:
+        row["members"] = int(row["members"])
+        row["infants"] = int(row["infants"])
+        row["seniors"] = int(row["seniors"])
+        row["pwds"] = int(row["pwds"])
+        row["damaged"] = row["damaged"].strip().upper() == "TRUE"
+        households.append(row)
+
+    return households
+
+# Helper function for the sorted built-in function
+def ranking_key(household):
+    """Receives a scored household then returns its score and size as a tuple."""
+    
+    return (household["priority_score"], household["members"])
+
+def rank_households(households, seed):
+    """Receives household records and seed then returns the ranked list."""
+
+    settings = get_group_settings(seed)
+    infant_points = settings[1]
+    senior_points = settings[2]
+    pwd_points = settings[3]
+    damage_points = settings[4]
+    for household in households:
+        score = 0
+        score += household["infants"] * infant_points
+        score += household["seniors"] * senior_points
+        score += household["pwds"] * pwd_points
+        if household["damaged"]:
+            score += damage_points
+        household["priority_score"] = score
+    households.sort(key=ranking_key, reverse=True)
+    rank = 1
+    for household in households:
+        household["rank"] = rank
+        rank += 1
+    return households
+
+def save_rankings(households):
+    """Receives ranked households then saves CSV and returns its filename."""
+   
+    filename = "data/ranked_households.csv"
+    fieldnames = ["Rank", "Household ID","Family Head", "Purok", "Members", "Priority Score"]
+    records = []
+
+    for household in households:
+        records.append({
+            "Rank": household["rank"],
+            "Household ID": household["household_id"],
+            "Family Head": household["family_head"],
+            "Purok": household["purok"],
+            "Members": household["members"],
+            "Priority Score": household["priority_score"]
+        })
+
+    write_csv(filename, records, fieldnames)
+
+    return filename
+
+def generate_rankings():
+    households = load_households()
+    ranked = rank_households(households, GROUP_SEED)
+    filename = save_rankings(ranked)
+
+    # This must print if a csv file has been succesfully created.
+    print("Ranking saved to", filename)
+
+    return ranked
+
+def print_ranking(ranked):
+    print(f"{'Rank':^8} | {'Household ID':^15} | {'Family Head':^25} | {'Purok':^10} | {'Members':^8} | {'Priority Score':^15} |")
+
+    for household in ranked:
+        print(f"{household['rank']:^8} | {household['household_id']:^15} | {household['family_head']:^25} | {household['purok']:^10} | {household['members']:^8} | {household['priority_score']:^15} |")
+

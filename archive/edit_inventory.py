@@ -1,5 +1,5 @@
 import csv
-from load_inventory import load_inventory
+from archive.load_inventory import load_inventory
 
 def edit_inventory():
     inventory = load_inventory()

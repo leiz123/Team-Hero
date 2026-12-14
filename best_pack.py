@@ -1,7 +1,6 @@
 from csv_utils import read_csv
-from settings import get_group_settings
+from settings import get_group_settings, GROUP_SEED
 
-seed=10292
 rows=[]
 pack=[]
 
@@ -39,7 +38,7 @@ def build_best_pack_standalone():
     rows.sort(key=lambda row: float(row[5])) #changed from column 4 (weight) to column 5 (value)
 
     pack = []
-    limit = get_group_settings(seed)[0]
+    limit = get_group_settings(GROUP_SEED)[0]
     n = len(rows) - 1
 
     knapsack(n, limit)
